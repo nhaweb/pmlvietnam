@@ -142,6 +142,7 @@ export const industryGroups: IndustryGroup[] = [
       "Dịch vụ IT",
       "Marketing số",
       "AI và tự động hóa",
+      "Nền Tảng Số Hóa Đại Lý Vé Số",
     ],
   },
   {
@@ -797,6 +798,9 @@ const TEMPLATE_LIVE_DEMOS: Record<string, TemplateLiveDemo> = {
   "Thương hiệu cá nhân": {
     url: "https://personal-brand-six-pi.vercel.app/",
   },
+  "Nền Tảng Số Hóa Đại Lý Vé Số": {
+    url: "https://xsktminhluan.vercel.app/",
+  },
 };
 
 /** Screenshot trang chi tiết khi khác thumbnail catalog. */
@@ -878,6 +882,11 @@ const TEMPLATE_DETAIL_IMAGES: Record<
     src: "/san-pham/thuong-hieu-ca-nhan/personal-brand.webp",
     width: 1440,
     height: 7696,
+  },
+  "Nền Tảng Số Hóa Đại Lý Vé Số": {
+    src: "/san-pham/cong-nghe-dich-vu-so/nen-tang-so-hoa-dai-ly-ve-so-chi-tiet.webp",
+    width: 1440,
+    height: 9880,
   },
 };
 
@@ -1057,6 +1066,10 @@ const TEMPLATE_PREVIEW_IMAGES: Record<
   "AI và tự động hóa": templatePreview(
     "Công nghệ Dịch vụ số",
     "ai-tu-dong-hoa.webp",
+  ),
+  "Nền Tảng Số Hóa Đại Lý Vé Số": templatePreview(
+    "Công nghệ Dịch vụ số",
+    "nen-tang-so-hoa-dai-ly-ve-so.webp",
   ),
   "Thương hiệu cá nhân": templatePreview(
     "Dịch vụ chuyên nghiệp",
