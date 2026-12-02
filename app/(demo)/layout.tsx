@@ -30,7 +30,10 @@ export default function DemoLayout({
       lang="vi"
       className={`${encodeSansExpanded.variable} h-full antialiased`}
     >
-      <body className="h-full overflow-hidden font-sans bg-bg-primary text-foreground">
+      <body
+        suppressHydrationWarning
+        className="h-full overflow-hidden font-sans bg-bg-primary text-foreground"
+      >
         {children}
       </body>
     </html>

@@ -23,7 +23,10 @@ export async function SiteShell({ children }: { children: ReactNode }) {
       lang="vi"
       className={`${encodeSansExpanded.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans bg-bg-primary text-foreground">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col font-sans bg-bg-primary text-foreground"
+      >
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
         <AnalyticsScripts />
