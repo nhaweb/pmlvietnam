@@ -8,7 +8,7 @@ import { siteContact } from "@/lib/site-config";
 export function FloatingContactIcons() {
   return (
     <div
-      className="pointer-events-none fixed bottom-5 right-4 z-50 flex flex-col items-end gap-5 sm:bottom-6 sm:right-6"
+      className="pointer-events-none fixed bottom-22 right-4 z-50 flex flex-col items-end gap-5 sm:bottom-23 sm:right-6"
       aria-label="Liên hệ nhanh"
     >
       <ContactButton

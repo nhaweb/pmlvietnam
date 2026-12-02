@@ -7,6 +7,8 @@ export type ContactLead = {
   email?: string;
   message?: string;
   selectedSample?: string;
+  source?: "chatbot";
+  consentAt?: string;
 };
 
 export class EmailConfigError extends Error {
@@ -52,7 +54,8 @@ function escapeHtml(value: string) {
     .replaceAll("'", "&#39;");
 }
 
-function variantLabel(variant: ContactLead["variant"]) {
+function variantLabel(variant: ContactLead["variant"], source?: ContactLead["source"]) {
+  if (source === "chatbot") return "Chatbot tư vấn";
   return variant === "consult" ? "Đăng ký tư vấn" : "Đăng ký ngay";
 }
 
@@ -60,12 +63,12 @@ function subjectFor(lead: ContactLead) {
   if (lead.variant === "register" && lead.selectedSample) {
     return `[PML Vietnam] Đăng ký mẫu "${lead.selectedSample}" — ${lead.name}`;
   }
-  return `[PML Vietnam] ${variantLabel(lead.variant)} — ${lead.name}`;
+  return `[PML Vietnam] ${variantLabel(lead.variant, lead.source)} — ${lead.name}`;
 }
 
 function textBody(lead: ContactLead) {
   const lines = [
-    `Nguồn: ${variantLabel(lead.variant)}`,
+    `Nguồn: ${variantLabel(lead.variant, lead.source)}`,
     `Họ tên: ${lead.name}`,
     `Điện thoại: ${lead.phone}`,
     `Email: ${lead.email || "(không cung cấp)"}`,
@@ -101,7 +104,7 @@ function htmlBody(lead: ContactLead) {
       <tr>
         <td style="padding:24px 28px 16px;border-bottom:1px solid #f1efe9;">
           <p style="margin:0;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#F97316;font-weight:700;">PML Vietnam</p>
-          <h1 style="margin:8px 0 0;font-size:20px;color:#0B1F3A;">${escapeHtml(variantLabel(lead.variant))}</h1>
+          <h1 style="margin:8px 0 0;font-size:20px;color:#0B1F3A;">${escapeHtml(variantLabel(lead.variant, lead.source))}</h1>
         </td>
       </tr>
       <tr>

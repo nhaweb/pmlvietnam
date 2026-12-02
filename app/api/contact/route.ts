@@ -1,5 +1,8 @@
 import { after, NextResponse } from "next/server";
 
+import { summarizeConversation } from "@/lib/chatbot/gemini";
+import { checkRateLimit } from "@/lib/chatbot/rate-limit";
+import { parseTurns } from "@/lib/chatbot/turns";
 import {
   markLeadEmailStatus,
   saveContactLead,
@@ -17,6 +20,9 @@ type ContactPayload = {
   email?: string;
   message?: string;
   selectedSample?: string;
+  source?: string;
+  consent?: boolean;
+  conversation?: unknown;
 };
 
 function normalizePhone(value: string) {
@@ -59,6 +65,23 @@ function emailErrorResponse(error: unknown) {
   );
 }
 
+const SUMMARY_MAX = 500;
+
+/** Tóm tắt bằng AI, dự phòng bằng các câu hỏi gần nhất của khách. Không lưu nguyên văn. */
+async function buildChatSummary(raw: unknown) {
+  const turns = parseTurns(raw, false);
+  if (!turns) return undefined;
+
+  const ai = await summarizeConversation(turns);
+  const fallback = `Khách hỏi: ${turns
+    .filter((t) => t.role === "user")
+    .slice(-3)
+    .map((t) => t.content.replace(/\s+/g, " "))
+    .join(" | ")}`;
+  const summary = ai || fallback;
+  return `[Chatbot] ${summary}`.slice(0, SUMMARY_MAX);
+}
+
 export async function POST(request: Request) {
   let body: ContactPayload;
 
@@ -88,13 +111,36 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Email không hợp lệ." }, { status: 400 });
   }
 
+  const isChatbot = body.source === "chatbot";
+  let chatSummary: string | undefined;
+  if (isChatbot) {
+    if (body.consent !== true) {
+      return NextResponse.json(
+        { error: "Vui lòng đồng ý để PML Vietnam liên hệ tư vấn." },
+        { status: 400 },
+      );
+    }
+    const ip =
+      request.headers.get("fly-client-ip") ??
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+      "unknown";
+    if (!checkRateLimit(`lead:${ip}`).ok) {
+      return NextResponse.json(
+        { error: "Bạn gửi hơi nhanh, vui lòng thử lại sau ít phút." },
+        { status: 429 },
+      );
+    }
+    chatSummary = await buildChatSummary(body.conversation);
+  }
+
   const lead: ContactLead = {
-    variant,
+    variant: isChatbot ? "consult" : variant,
     name,
     phone,
     email: email || undefined,
-    message: message || undefined,
+    message: (isChatbot ? chatSummary : message) || undefined,
     selectedSample,
+    ...(isChatbot ? { source: "chatbot" as const, consentAt: new Date().toISOString() } : {}),
   };
 
   let leadId: string;

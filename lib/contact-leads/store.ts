@@ -43,6 +43,8 @@ export async function saveContactLead(
       email: lead.email,
       message: lead.message,
       selectedSample: lead.selectedSample,
+      source: lead.source ?? "form",
+      consentAt: lead.consentAt,
       sourcePath: meta.sourcePath,
       submittedAt: new Date().toISOString(),
       status: "new",

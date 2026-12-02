@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { AnalyticsScripts } from "@/components/analytics/AnalyticsScripts";
 import { AnalyticsTracker } from "@/components/analytics/AnalyticsTracker";
+import { ChatWidget } from "@/components/chat/ChatWidget";
 import { ContactFormProvider } from "@/components/contact/ContactFormProvider";
 import { DefaultPageExtras } from "@/components/layout/DefaultPageExtras";
 import { FloatingContactIcons } from "@/components/layout/FloatingContactIcons";
@@ -37,6 +38,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
           </main>
           <Footer />
           <FloatingContactIcons />
+          <ChatWidget />
         </ContactFormProvider>
         <SanityLive />
       </body>

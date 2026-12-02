@@ -464,6 +464,61 @@ dialog.contact-form-dialog[open] > [data-contact-panel] {
   animation-delay: 1.2s;
 }
 
+.contact-alo-chat {
+  --contact-alo: #ff8a00;
+}
+
+.contact-alo-chat .contact-alo-icon {
+  animation: contact-alo-bob 2.4s ease-in-out infinite;
+}
+
+.contact-alo-chat .contact-alo-ring {
+  animation-duration: 2.4s;
+}
+
+.contact-alo-chat .contact-alo-ring-delay {
+  animation-delay: 1.2s;
+}
+
+/* Đang mở chat: dừng sóng lan, nút hiện dấu đóng. */
+.contact-alo-chat-open .contact-alo-ring {
+  animation: none;
+  opacity: 0;
+}
+
+/* Dialog bung ra từ nút chat (góc dưới phải). */
+@keyframes chat-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes chat-dialog-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.85);
+  }
+}
+
+.chat-dialog-in {
+  transform-origin: bottom right;
+  animation: chat-dialog-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.chat-dialog-in[data-state="closed"] {
+  pointer-events: none;
+  animation: chat-dialog-out 200ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
 .contact-alo-phone .contact-alo-icon {
   animation: contact-alo-shake 2s ease-in-out infinite;
 }
@@ -496,7 +551,8 @@ dialog.contact-form-dialog[open] > [data-contact-panel] {
 
 @media (prefers-reduced-motion: reduce) {
   .contact-alo-ring,
-  .contact-alo-icon {
+  .contact-alo-icon,
+  .chat-dialog-in {
     animation: none;
   }
 
